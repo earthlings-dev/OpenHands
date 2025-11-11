@@ -16,6 +16,7 @@ you can clone the OpenHands project directly.
 - [Docker](https://docs.docker.com/engine/install/) (For those on MacOS, make sure to allow the default Docker socket to be used from advanced settings!)
 - [Python](https://www.python.org/downloads/) = 3.14
 - [NodeJS](https://nodejs.org/en/download/package-manager) >= 22.x
+- [Bun](https://bun.sh/) >= 1.2
 - [uv](https://docs.astral.sh/uv/) (latest release)
 - OS-specific dependencies:
   - Ubuntu: build-essential => `sudo apt-get install build-essential python3.14-dev`
@@ -44,10 +45,11 @@ If you want to develop without system admin/sudo access to upgrade/install `Pyth
 curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
 bash Miniforge3-$(uname)-$(uname -m).sh
 
-# Install Python 3.14, nodejs, and uv
+# Install Python 3.14, nodejs, uv, and bun
 mamba install python=3.14
 mamba install conda-forge::nodejs
 curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -fsSL https://bun.sh/install | bash
 ```
 
 ### 2. Build and Setup The Environment

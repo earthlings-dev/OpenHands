@@ -26,16 +26,20 @@ jobs:
         uses: useblacksmith/setup-node@v5
         with:
           node-version: 22
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: "1.2.2"
       - name: Install dependencies
         run: |
           cd frontend
-          npm install --frozen-lockfile
+          bun install --frozen-lockfile
       - name: Lint, TypeScript compilation, and translation checks
         run: |
           cd frontend
-          npm run lint
-          npm run make-i18n && tsc
-          npm run check-translation-completeness
+          bun run lint
+          bun run make-i18n && bunx tsc
+          bun run check-translation-completeness
 
   # Run lint on the python code
   lint-python:
@@ -48,7 +52,7 @@ jobs:
       - name: Set up python
         uses: useblacksmith/setup-python@v6
         with:
-          python-version: 3.12
+          python-version: 3.14
           cache: "pip"
       - name: Install pre-commit
         run: pip install pre-commit==3.7.0
@@ -65,7 +69,7 @@ jobs:
       - name: Set up python
         uses: useblacksmith/setup-python@v6
         with:
-          python-version: 3.12
+          python-version: 3.14
           cache: "pip"
       - name: Install pre-commit
         run: pip install pre-commit==4.2.0
@@ -83,7 +87,7 @@ jobs:
       - name: Set up python
         uses: useblacksmith/setup-python@v6
         with:
-          python-version: 3.12
+          python-version: 3.14
           cache: "pip"
       - name: Install pre-commit
         run: pip install pre-commit==4.2.0

@@ -41,8 +41,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: 'frontend/package-lock.json'
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: "1.2.2"
 
       - name: Setup environment for end-to-end tests
         run: |
@@ -216,9 +218,9 @@ jobs:
           # Stop OpenHands processes
           echo "Stopping OpenHands processes..."
           pkill -f "python -m openhands.server" || true
-          pkill -f "npm run dev" || true
+          pkill -f "bun run dev" || true
           pkill -f "make run" || true
 
           # Print process status for debugging
           echo "Checking if any OpenHands processes are still running:"
-          ps aux | grep -E "openhands|npm run dev" || true
+          ps aux | grep -E "openhands|bun run dev" || true

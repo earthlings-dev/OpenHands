@@ -13,6 +13,7 @@ CONFIG_FILE = config.toml
 PRE_COMMIT_CONFIG_PATH = "./dev_config/python/.pre-commit-config.yaml"
 PYTHON_VERSION = 3.14
 UV_GROUPS ?= dev,test,runtime
+BUN ?= bun
 KIND_CLUSTER_NAME = "local-hands"
 
 # ANSI color codes
@@ -36,7 +37,7 @@ check-dependencies:
 	@echo "$(YELLOW)Checking dependencies...$(RESET)"
 	@$(MAKE) -s check-system
 	@$(MAKE) -s check-python
-	@$(MAKE) -s check-npm
+	@$(MAKE) -s check-bun
 	@$(MAKE) -s check-nodejs
 ifeq ($(INSTALL_DOCKER),)
 	@$(MAKE) -s check-docker
@@ -71,15 +72,6 @@ check-python:
 		exit 1; \
 	fi
 
-check-npm:
-	@echo "$(YELLOW)Checking npm installation...$(RESET)"
-	@if command -v npm > /dev/null; then \
-		echo "$(BLUE)npm $(shell npm --version) is already installed.$(RESET)"; \
-	else \
-		echo "$(RED)npm is not installed. Please install Node.js to continue.$(RESET)"; \
-		exit 1; \
-	fi
-
 check-nodejs:
 	@echo "$(YELLOW)Checking Node.js installation...$(RESET)"
 	@if command -v node > /dev/null; then \
@@ -93,6 +85,17 @@ check-nodejs:
 		fi; \
 	else \
 		echo "$(RED)Node.js is not installed. Please install Node.js to continue.$(RESET)"; \
+		exit 1; \
+	fi
+
+check-bun:
+	@echo "$(YELLOW)Checking Bun installation...$(RESET)"
+	@if command -v $(BUN) > /dev/null; then \
+		echo "$(BLUE)$$($(BUN) --version) is already installed.$(RESET)"; \
+	else \
+		echo "$(RED)Bun is not installed. Install it by running:$(RESET)"; \
+		echo "$(RED) curl -fsSL https://bun.sh/install | bash$(RESET)"; \
+		echo "$(RED)Then ensure $(BUN) is on your PATH.$(RESET)"; \
 		exit 1; \
 	fi
 
@@ -171,12 +174,10 @@ install-python-dependencies: check-uv
 	fi
 	@echo "$(GREEN)Python dependencies installed successfully.$(RESET)"
 
-install-frontend-dependencies: check-npm check-nodejs
+install-frontend-dependencies: check-bun check-nodejs
 	@echo "$(YELLOW)Setting up frontend environment...$(RESET)"
-	@echo "$(YELLOW)Detect Node.js version...$(RESET)"
-	@cd frontend && node ./scripts/detect-node-version.js
-	echo "$(BLUE)Installing frontend dependencies with npm...$(RESET)"
-	@cd frontend && npm install
+	@echo "$(BLUE)Installing frontend dependencies with Bun...$(RESET)"
+	@cd frontend && $(BUN) install --frozen-lockfile
 	@echo "$(GREEN)Frontend dependencies installed successfully.$(RESET)"
 
 install-pre-commit-hooks: check-python check-uv install-python-dependencies
@@ -191,7 +192,7 @@ lint-backend: install-pre-commit-hooks
 
 lint-frontend: install-frontend-dependencies
 	@echo "$(YELLOW)Running linters for frontend...$(RESET)"
-	@cd frontend && npm run lint
+	@cd frontend && $(BUN) run lint
 
 lint:
 	@$(MAKE) -s lint-frontend
@@ -233,14 +234,14 @@ kind:
 
 test-frontend:
 	@echo "$(YELLOW)Running tests for frontend...$(RESET)"
-	@cd frontend && npm run test
+	@cd frontend && $(BUN) run test
 
 test:
 	@$(MAKE) -s test-frontend
 
 build-frontend:
 	@echo "$(YELLOW)Building frontend...$(RESET)"
-	@cd frontend && npm run prepare && npm run build
+	@cd frontend && $(BUN) run prepare && $(BUN) run build
 
 # Start backend
 start-backend:
@@ -257,7 +258,7 @@ start-frontend:
 	else \
 		SCRIPT=dev; \
 	fi; \
-	VITE_BACKEND_HOST=$(BACKEND_HOST_PORT) VITE_FRONTEND_PORT=$(FRONTEND_PORT) npm run $$SCRIPT -- --port $(FRONTEND_PORT) --host $(BACKEND_HOST)
+		VITE_BACKEND_HOST=$(BACKEND_HOST_PORT) VITE_FRONTEND_PORT=$(FRONTEND_PORT) $(BUN) run $$SCRIPT -- --port $(FRONTEND_PORT) --host $(BACKEND_HOST)
 
 # Common setup for running the app (non-callable)
 _run_setup:
@@ -364,5 +365,5 @@ help:
 	@echo "  $(GREEN)help$(RESET)                - Display this help message, providing information on available targets."
 
 # Phony targets
-.PHONY: build check-dependencies check-system check-python check-npm check-nodejs check-docker check-uv install-python-dependencies install-frontend-dependencies install-pre-commit-hooks lint-backend lint-frontend lint test-frontend test build-frontend start-backend start-frontend _run_setup run run-wsl setup-config setup-config-prompts setup-config-basic openhands-cloud-run docker-dev docker-run clean help
+.PHONY: build check-dependencies check-system check-python check-bun check-nodejs check-docker check-uv install-python-dependencies install-frontend-dependencies install-pre-commit-hooks lint-backend lint-frontend lint test-frontend test build-frontend start-backend start-frontend _run_setup run run-wsl setup-config setup-config-prompts setup-config-basic openhands-cloud-run docker-dev docker-run clean help
 .PHONY: kind

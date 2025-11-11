@@ -65,6 +65,11 @@ RUN add-apt-repository ppa:deadsnakes/ppa \
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y nodejs
 
+# Bun >= 1.2
+RUN curl -fsSL https://bun.sh/install | bash -s -- --yes \
+    && mv /root/.bun/bin/bun /usr/local/bin/bun \
+    && rm -rf /root/.bun
+
 # Poetry >= 1.8
 RUN curl -fsSL https://install.python-poetry.org | python3.14 - \
     && ln -s ~/.local/bin/poetry /usr/local/bin/poetry

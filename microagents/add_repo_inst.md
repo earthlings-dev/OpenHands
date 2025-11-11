@@ -32,7 +32,7 @@ You don't need to do this unless the user asks you to, or if you're trying to ru
 Before pushing any changes, you should ensure that any lint errors or simple test errors have been fixed.
 
 * If you've made changes to the backend, you should run `pre-commit run --all-files --config ./dev_config/python/.pre-commit-config.yaml`
-* If you've made changes to the frontend, you should run `cd frontend && npm run lint:fix && npm run build ; cd ..`
+* If you've made changes to the frontend, you should run `cd frontend && bun run lint:fix && bun run build ; cd ..`
 
 If either command fails, it may have automatically fixed some issues. You should fix any issues that weren't automatically fixed,
 then re-run the command to ensure it passes.
@@ -42,23 +42,23 @@ Backend:
 - Located in the `openhands` directory
 - Testing:
   - All tests are in `tests/unit/test_*.py`
-  - To test new code, run `poetry run pytest tests/unit/test_xxx.py` where `xxx` is the appropriate file for the current functionality
+  - To test new code, run `uv run pytest tests/unit/test_xxx.py` where `xxx` is the appropriate file for the current functionality
   - Write all tests with pytest
 
 Frontend:
 - Located in the `frontend` directory
-- Prerequisites: A recent version of NodeJS / NPM
-- Setup: Run `npm install` in the frontend directory
+- Prerequisites: Node.js 22.x and Bun >= 1.2
+- Setup: Run `bun install` in the frontend directory
 - Testing:
-  - Run tests: `npm run test`
-  - To run specific tests: `npm run test -- -t "TestName"`
+  - Run tests: `bun run test`
+  - To run specific tests: `bun run test -- -t "TestName"`
 - Building:
-  - Build for production: `npm run build`
+  - Build for production: `bun run build`
 - Environment Variables:
   - Set in `frontend/.env` or as environment variables
   - Available variables: VITE_BACKEND_HOST, VITE_USE_TLS, VITE_INSECURE_SKIP_VERIFY, VITE_FRONTEND_PORT
 - Internationalization:
-  - Generate i18n declaration file: `npm run make-i18n`
+  - Generate i18n declaration file: `bun run make-i18n`
 ```
 
 Now, please write a similar markdown for the current repository.

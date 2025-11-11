@@ -1,15 +1,15 @@
 ARG OPENHANDS_BUILD_VERSION=dev
-FROM node:24.8-trixie-slim AS frontend-builder
+FROM oven/bun:1.2.2 AS frontend-builder
 
 WORKDIR /app
 
-COPY frontend/package.json frontend/package-lock.json ./
-RUN npm ci
+COPY frontend/package.json frontend/bun.lock ./
+RUN bun install --frozen-lockfile
 
 COPY frontend ./
-RUN npm run build
+RUN bun run build
 
-FROM python:3.13.7-slim-trixie AS base
+FROM python:3.14-slim AS base
 FROM base AS backend-builder
 
 WORKDIR /app

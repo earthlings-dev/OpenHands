@@ -59,23 +59,23 @@
     "zustand": "^5.0.8"
   },
   "scripts": {
-    "dev": "npm run make-i18n && cross-env VITE_MOCK_API=false react-router dev",
-    "dev:mock": "npm run make-i18n && cross-env VITE_MOCK_API=true VITE_MOCK_SAAS=false react-router dev",
-    "dev:mock:saas": "npm run make-i18n && cross-env VITE_MOCK_API=true VITE_MOCK_SAAS=true react-router dev",
-    "build": "npm run make-i18n && react-router build",
-    "start": "npx sirv-cli build/ --single",
+    "dev": "bun run make-i18n && cross-env VITE_MOCK_API=false react-router dev",
+    "dev:mock": "bun run make-i18n && cross-env VITE_MOCK_API=true VITE_MOCK_SAAS=false react-router dev",
+    "dev:mock:saas": "bun run make-i18n && cross-env VITE_MOCK_API=true VITE_MOCK_SAAS=true react-router dev",
+    "build": "bun run make-i18n && react-router build",
+    "start": "bunx sirv-cli build/ --single",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:coverage": "npm run make-i18n && vitest run --coverage",
+    "test:coverage": "bun run make-i18n && vitest run --coverage",
     "dev_wsl": "VITE_WATCH_USE_POLLING=true vite",
     "preview": "vite preview",
     "make-i18n": "node scripts/make-i18n-translations.cjs",
-    "prelint": "npm run make-i18n",
-    "lint": "npm run typecheck && eslint src --ext .ts,.tsx,.js && prettier --check src/**/*.{ts,tsx}",
+    "prelint": "bun run make-i18n",
+    "lint": "bun run typecheck && eslint src --ext .ts,.tsx,.js && prettier --check src/**/*.{ts,tsx}",
     "lint:fix": "eslint src --ext .ts,.tsx,.js --fix && prettier --write src/**/*.{ts,tsx}",
     "prepare": "cd .. && husky frontend/.husky",
     "typecheck": "react-router typegen && tsc",
-    "typecheck:staged": "react-router typegen && npx tsc --noEmit --skipLibCheck",
+    "typecheck:staged": "react-router typegen && bunx tsc --noEmit --skipLibCheck",
     "check-translation-completeness": "node scripts/check-translation-completeness.cjs"
   },
   "lint-staged": {
@@ -84,10 +84,10 @@
       "prettier --write"
     ],
     "src/**/*.{ts,tsx}": [
-      "bash -c 'npm run typecheck:staged'"
+      "bash -c 'bun run typecheck:staged'"
     ],
     "src/**/*": [
-      "npm run check-translation-completeness"
+      "bun run check-translation-completeness"
     ]
   },
   "devDependencies": {
@@ -137,7 +137,7 @@
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.0.2"
   },
-  "packageManager": "npm@10.5.0",
+  "packageManager": "bun@1.2.2",
   "volta": {
     "node": "22.0.0"
   },

@@ -14,8 +14,8 @@ First build a distribution of the frontend code (From the project root directory
 
 ```sh
 cd frontend
-npm install
-npm run build
+bun install
+bun run build
 cd ..
 ```
 

@@ -47,7 +47,7 @@ Work through the phases in dependency order: establish metadata + runtimes first
 
 1. **Package managers & lockfiles**
    - Set `"packageManager": "bun@<version>"` in `frontend/package.json` (`frontend/package.json:1-160`).
-   - Replace `package-lock.json` with `bun.lockb`; update `.gitignore` and add instructions for contributors.
+   - Replace `package-lock.json` with Bun’s `bun.lock`; update `.gitignore` and add instructions for contributors.
    - Ensure `openhands-ui` continues to source-control `bun.lock` (already present) and align versions (`openhands-ui/package.json:58-105`, `openhands-ui/bun.lock:24-50`).
 2. **Scripts & tooling**
    - Convert `Makefile` targets (`install-frontend-dependencies`, `lint-frontend`, `start-frontend`, `build-frontend`) to use `bun install` / `bun run …` (`Makefile:177-264`).
