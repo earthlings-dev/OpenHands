@@ -6,17 +6,19 @@ If you wish to contribute your changes, check out the
 on how to clone and setup the project initially before moving on. Otherwise,
 you can clone the OpenHands project directly.
 
+> ℹ️ **Tooling migration.** We are converting the repo to Python 3.14 + uv and Bun-based frontend tooling. The authoritative checklist lives in `docs/migrations/uv-bun-migration.md`.
+
 ## Start the Server for Development
 
 ### 1. Requirements
 
 - Linux, Mac OS, or [WSL on Windows](https://learn.microsoft.com/en-us/windows/wsl/install) [Ubuntu >= 22.04]
 - [Docker](https://docs.docker.com/engine/install/) (For those on MacOS, make sure to allow the default Docker socket to be used from advanced settings!)
-- [Python](https://www.python.org/downloads/) = 3.12
+- [Python](https://www.python.org/downloads/) = 3.14
 - [NodeJS](https://nodejs.org/en/download/package-manager) >= 22.x
 - [Poetry](https://python-poetry.org/docs/#installing-with-the-official-installer) >= 1.8
 - OS-specific dependencies:
-  - Ubuntu: build-essential => `sudo apt-get install build-essential python3.12-dev`
+  - Ubuntu: build-essential => `sudo apt-get install build-essential python3.14-dev`
   - WSL: netcat => `sudo apt-get install netcat`
 
 Make sure you have all these dependencies installed before moving on to `make build`.
@@ -42,8 +44,8 @@ If you want to develop without system admin/sudo access to upgrade/install `Pyth
 curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
 bash Miniforge3-$(uname)-$(uname -m).sh
 
-# Install Python 3.12, nodejs, and poetry
-mamba install python=3.12
+# Install Python 3.14, nodejs, and poetry
+mamba install python=3.14
 mamba install conda-forge::nodejs
 mamba install conda-forge::poetry
 ```

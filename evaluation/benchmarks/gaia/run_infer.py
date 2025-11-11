@@ -66,7 +66,7 @@ def get_config(
     metadata: EvalMetadata,
 ) -> OpenHandsConfig:
     sandbox_config = get_default_sandbox_config_for_eval()
-    sandbox_config.base_container_image = 'nikolaik/python-nodejs:python3.12-nodejs22'
+    sandbox_config.base_container_image = 'nikolaik/python-nodejs:python3.14-nodejs22'
     config = get_openhands_config_for_eval(
         metadata=metadata,
         sandbox_config=sandbox_config,

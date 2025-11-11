@@ -50,38 +50,38 @@ class TestLogOutput:
         stack = (
             '"  + Exception Group Traceback (most recent call last):\n'
             ''
-            '  |   File "/app/.venv/lib/python3.12/site-packages/starlette/_utils.py", line 76, in collapse_excgroups\n'
+            '  |   File "/app/.venv/lib/python3.14/site-packages/starlette/_utils.py", line 76, in collapse_excgroups\n'
             '  |     yield\n'
-            '  |   File "/app/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 174, in __call__\n'
+            '  |   File "/app/.venv/lib/python3.14/site-packages/starlette/middleware/base.py", line 174, in __call__\n'
             '  |     async with anyio.create_task_group() as task_group:\n'
-            '  |   File "/app/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 772, in __aexit__\n'
+            '  |   File "/app/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 772, in __aexit__\n'
             '  |     raise BaseExceptionGroup(\n'
             '  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)\n'
             '  +-+---------------- 1 ----------------\n'
             '    | Traceback (most recent call last):\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 403, in run_asgi\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/uvicorn/protocols/http/h11_impl.py", line 403, in run_asgi\n'
             '    |     result = await app(  # type: ignore[func-returns-value]\n'
             '    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__\n'
             '    |     return await self.app(scope, receive, send)\n'
             '    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__\n'
             '    |     await self.other_asgi_app(scope, receive, send)\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/fastapi/applications.py", line 1054, in __call__\n'
             '    |     await super().__call__(scope, receive, send)\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/starlette/applications.py", line 112, in __call__\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/starlette/applications.py", line 112, in __call__\n'
             '    |     await self.middleware_stack(scope, receive, send)\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 187, in __call__\n'
             '    |     raise exc\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 165, in __call__\n'
             '    |     await self.app(scope, receive, _send)\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 173, in __call__\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/starlette/middleware/base.py", line 173, in __call__\n'
             '    |     with recv_stream, send_stream, collapse_excgroups():\n'
-            '    |   File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__\n'
+            '    |   File "/usr/local/lib/python3.14/contextlib.py", line 158, in __exit__\n'
             '    |     self.gen.throw(value)\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/starlette/_utils.py", line 82, in collapse_excgroups\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/starlette/_utils.py", line 82, in collapse_excgroups\n'
             '    |     raise exc\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 175, in __call__\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/starlette/middleware/base.py", line 175, in __call__\n'
             '    |     response = await self.dispatch_func(request, call_next)\n'
             '    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n'
             '    |   File "/app/server/middleware.py", line 66, in __call__\n'
@@ -89,15 +89,15 @@ class TestLogOutput:
             '    |   File "/app/server/middleware.py", line 110, in _check_tos\n'
             '    |     decoded = jwt.decode(\n'
             '    |               ^^^^^^^^^^^\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/jwt/api_jwt.py", line 222, in decode\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/jwt/api_jwt.py", line 222, in decode\n'
             '    |     decoded = self.decode_complete(\n'
             '    |               ^^^^^^^^^^^^^^^^^^^^^\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/jwt/api_jwt.py", line 156, in decode_complete\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/jwt/api_jwt.py", line 156, in decode_complete\n'
             '    |     decoded = api_jws.decode_complete(\n'
             '    |               ^^^^^^^^^^^^^^^^^^^^^^^^\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/jwt/api_jws.py", line 220, in decode_complete\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/jwt/api_jws.py", line 220, in decode_complete\n'
             '    |     self._verify_signature(signing_input, header, signature, key, algorithms)\n'
-            '    |   File "/app/.venv/lib/python3.12/site-packages/jwt/api_jws.py", line 328, in _verify_signature\n'
+            '    |   File "/app/.venv/lib/python3.14/site-packages/jwt/api_jws.py", line 328, in _verify_signature\n'
             '    |     raise InvalidSignatureError("Signature verification failed")\n'
             '    | jwt.exceptions.InvalidSignatureError: Signature verification failed\n'
             '    +------------------------------------\n'
@@ -105,29 +105,29 @@ class TestLogOutput:
             'During handling of the above exception, another exception occurred:\n'
             '\n'
             'Traceback (most recent call last):\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 403, in run_asgi\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/uvicorn/protocols/http/h11_impl.py", line 403, in run_asgi\n'
             '    result = await app(  # type: ignore[func-returns-value]\n'
             '             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__\n'
             '    return await self.app(scope, receive, send)\n'
             '           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/engineio/async_drivers/asgi.py", line 75, in __call__\n'
             '    await self.other_asgi_app(scope, receive, send)\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/fastapi/applications.py", line 1054, in __call__\n'
             '    await super().__call__(scope, receive, send)\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/starlette/applications.py", line 112, in __call__\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/starlette/applications.py", line 112, in __call__\n'
             '    await self.middleware_stack(scope, receive, send)\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 187, in __call__\n'
             '    raise exc\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 165, in __call__\n'
             '    await self.app(scope, receive, _send)\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 173, in __call__\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/starlette/middleware/base.py", line 173, in __call__\n'
             '    with recv_stream, send_stream, collapse_excgroups():\n'
-            '  File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__\n'
+            '  File "/usr/local/lib/python3.14/contextlib.py", line 158, in __exit__\n'
             '    self.gen.throw(value)\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/starlette/_utils.py", line 82, in collapse_excgroups\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/starlette/_utils.py", line 82, in collapse_excgroups\n'
             '    raise exc\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 175, in __call__\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/starlette/middleware/base.py", line 175, in __call__\n'
             '    response = await self.dispatch_func(request, call_next)\n'
             '               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n'
             '  File "/app/server/middleware.py", line 66, in __call__\n'
@@ -135,15 +135,15 @@ class TestLogOutput:
             '  File "/app/server/middleware.py", line 110, in _check_tos\n'
             '    decoded = jwt.decode(\n'
             '              ^^^^^^^^^^^\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/jwt/api_jwt.py", line 222, in decode\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/jwt/api_jwt.py", line 222, in decode\n'
             '    decoded = self.decode_complete(\n'
             '              ^^^^^^^^^^^^^^^^^^^^^\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/jwt/api_jwt.py", line 156, in decode_complete\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/jwt/api_jwt.py", line 156, in decode_complete\n'
             '    decoded = api_jws.decode_complete(\n'
             '              ^^^^^^^^^^^^^^^^^^^^^^^^\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/jwt/api_jws.py", line 220, in decode_complete\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/jwt/api_jws.py", line 220, in decode_complete\n'
             '    self._verify_signature(signing_input, header, signature, key, algorithms)\n'
-            '  File "/app/.venv/lib/python3.12/site-packages/jwt/api_jws.py", line 328, in _verify_signature\n'
+            '  File "/app/.venv/lib/python3.14/site-packages/jwt/api_jws.py", line 328, in _verify_signature\n'
             '    raise InvalidSignatureError("Signature verification failed")\n'
             'jwt.exceptions.InvalidSignatureError: Signature verification failed"'
         )
@@ -152,7 +152,7 @@ class TestLogOutput:
             patch('server.logger.CWD_PREFIX', 'File "/app/'),
             patch(
                 'server.logger.SITE_PACKAGES_PREFIX',
-                'File "/app/.venv/lib/python3.12/site-packages/',
+                'File "/app/.venv/lib/python3.14/site-packages/',
             ),
         ):
             formatted = format_stack(stack)
@@ -185,7 +185,7 @@ class TestLogOutput:
                 '    |     await self.app(scope, receive, _send)',
                 "    |   File 'starlette/middleware/base.py', line 173, in __call__",
                 '    |     with recv_stream, send_stream, collapse_excgroups():',
-                "    |   File '/usr/local/lib/python3.12/contextlib.py', line 158, in __exit__",
+                "    |   File '/usr/local/lib/python3.14/contextlib.py', line 158, in __exit__",
                 '    |     self.gen.throw(value)',
                 "    |   File 'starlette/_utils.py', line 82, in collapse_excgroups",
                 '    |     raise exc',
@@ -231,7 +231,7 @@ class TestLogOutput:
                 '    await self.app(scope, receive, _send)',
                 "  File 'starlette/middleware/base.py', line 173, in __call__",
                 '    with recv_stream, send_stream, collapse_excgroups():',
-                "  File '/usr/local/lib/python3.12/contextlib.py', line 158, in __exit__",
+                "  File '/usr/local/lib/python3.14/contextlib.py', line 158, in __exit__",
                 '    self.gen.throw(value)',
                 "  File 'starlette/_utils.py', line 82, in collapse_excgroups",
                 '    raise exc',
