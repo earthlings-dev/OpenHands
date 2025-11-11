@@ -16,7 +16,7 @@ you can clone the OpenHands project directly.
 - [Docker](https://docs.docker.com/engine/install/) (For those on MacOS, make sure to allow the default Docker socket to be used from advanced settings!)
 - [Python](https://www.python.org/downloads/) = 3.14
 - [NodeJS](https://nodejs.org/en/download/package-manager) >= 22.x
-- [Poetry](https://python-poetry.org/docs/#installing-with-the-official-installer) >= 1.8
+- [uv](https://docs.astral.sh/uv/) (latest release)
 - OS-specific dependencies:
   - Ubuntu: build-essential => `sudo apt-get install build-essential python3.14-dev`
   - WSL: netcat => `sudo apt-get install netcat`
@@ -44,10 +44,10 @@ If you want to develop without system admin/sudo access to upgrade/install `Pyth
 curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
 bash Miniforge3-$(uname)-$(uname -m).sh
 
-# Install Python 3.14, nodejs, and poetry
+# Install Python 3.14, nodejs, and uv
 mamba install python=3.14
 mamba install conda-forge::nodejs
-mamba install conda-forge::poetry
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
 ### 2. Build and Setup The Environment
@@ -148,13 +148,13 @@ To run tests, refer to the following:
 #### Unit tests
 
 ```bash
-poetry run pytest ./tests/unit/test_*.py
+uv run pytest ./tests/unit/test_*.py
 ```
 
 ### 9. Add or update dependency
 
-1. Add your dependency in `pyproject.toml` or use `poetry add xxx`.
-2. Update the poetry.lock file via `poetry lock --no-update`.
+1. Add your dependency in `pyproject.toml` or use `uv add <package>`.
+2. Regenerate the lockfile with `uv lock --locked`.
 
 ### 10. Use existing Docker image
 
