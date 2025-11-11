@@ -1,5 +1,5 @@
 [workspace]
-members = ["enterprise", "openhands-cli"]
+members = ["enterprise", "openhands-cli", "third_party/browser-use"]
 requires-python = ">=3.14,<3.15"
 
 [project]
@@ -12,7 +12,7 @@ readme = "README.md"
 requires-python = ">=3.14,<3.15"
 dependencies = [
   "litellm>=1.74.3,<1.78.0,!=1.64.4,!=1.67.*", # avoid 1.64.4 (known bug) & 1.67.* (known bug #10272)
-  "openai==1.99.9", # Pin due to litellm incompatibility with >=1.100.0 (BerriAI/litellm#13711)
+  "openai>=2.0.1", # Pin due to litellm incompatibility with >=1.100.0 (BerriAI/litellm#13711)
   "aiohttp>=3.9.0,!=3.11.13", # Pin to avoid yanked version 3.11.13
   "google-genai",
   "google-api-python-client>=2.164.0,<3.0.0", # For Google Sheets API
@@ -81,6 +81,7 @@ dependencies = [
   "pyyaml>=6.0.2",
   "memory-profiler>=0.61.0",
   "jupyter_kernel_gateway",
+  "browser-use>=0.9.5",
   "httpx-aiohttp>=0.1.8",
   "pybase62>=1.0.0",
   "openhands-sdk==1.0.0a6",
@@ -91,6 +92,7 @@ dependencies = [
   "pg8000>=1.31.5,<2.0.0",
   "asyncpg>=0.30.0,<1.0.0",
   "lmnr>=0.7.20,<1.0.0",
+  "wheel>=0.45.1",
 ]
 
 [project.urls]
@@ -148,7 +150,7 @@ evaluation = [
   "browsergym-miniwob==0.13.3",
   "browsergym-visualwebarena==0.13.3",
   "boto3-stubs[s3]>=1.37.19",
-  "pyarrow==21.0.0",
+  "pyarrow>=22.0.0",
   "datasets",
   "joblib",
   "swebench @ git+https://github.com/ryanhoangt/SWE-bench.git@fix-modal-patch-eval",
@@ -166,6 +168,7 @@ members = ["enterprise", "openhands-cli"]
 
 [tool.uv.sources]
 openhands-ai = { workspace = true }
+browser-use = { path = "third_party/browser-use" }
 
 [build-system]
 build-backend = "poetry.core.masonry.api"
@@ -196,7 +199,7 @@ build = "build_vscode.py" # Build VSCode extension during Poetry build
 [tool.poetry.dependencies]
 python = ">=3.14,<3.15"
 litellm = ">=1.74.3, <1.78.0, !=1.64.4, !=1.67.*"  # avoid 1.64.4 (known bug) & 1.67.* (known bug #10272)
-openai = "1.99.9"                                  # Pin due to litellm incompatibility with >=1.100.0 (BerriAI/litellm#13711)
+openai = ">=2.0.1"                                  # Pin due to litellm incompatibility with >=1.100.0 (BerriAI/litellm#13711)
 aiohttp = ">=3.9.0,!=3.11.13"                      # Pin to avoid yanked version 3.11.13
 google-genai = "*"                                 # To use litellm with Gemini Pro API
 google-api-python-client = "^2.164.0"              # For Google Sheets API
@@ -279,6 +282,7 @@ runloop-api-client = { version = "0.50.0", optional = true }
 httpx-aiohttp = "^0.1.8"
 e2b-code-interpreter = { version = "^2.0.0", optional = true }
 pybase62 = "^1.0.0"
+browser-use = { path = "third_party/browser-use" }
 
 # V1 dependencies
 #openhands-agent-server = { git = "https://github.com/OpenHands/agent-sdk.git", subdirectory = "openhands-agent-server", rev = "be9725b459c0afabc18cfba89acf11dc756b42f0" }
