@@ -41,6 +41,7 @@ Work through the phases in dependency order: establish metadata + runtimes first
 5. **Lockfiles + dependency update**
    - Generate a repo-root `uv.lock` (and `enterprise/uv.lock` if we keep independent envs) once the above plumbing exists.
    - Use `uv pip compile --upgrade` or `uv lock --upgrade` to bump every dependency to the latest release.
+   - `daytona` (third-party runtimes) is temporarily removed from the extras because its `obstore` dependency does not publish `cp314` wheels yet. Re-add once upstream gains Python 3.14 support.
 
 ## JS → bun Migration Tasks
 
