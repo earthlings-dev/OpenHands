@@ -37,18 +37,21 @@ _Dev Container: Reopen in Container_ command from the Command Palette
 
 #### Develop without sudo access
 
-If you want to develop without system admin/sudo access to upgrade/install `Python` and/or `NodeJS`, you can use
-`conda` or `mamba` to manage the packages for you:
+If you can't install system packages, `uv` can manage Python builds entirely in
+your home directory:
 
 ```bash
-# Download and install Mamba (a faster version of conda)
-curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
-bash Miniforge3-$(uname)-$(uname -m).sh
-
-# Install Python 3.14, nodejs, uv, and bun
-mamba install python=3.14
-mamba install conda-forge::nodejs
+# Install uv (if you haven't already)
 curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Install Python 3.14 into ~/.local/share/uv/python
+uv python install 3.14
+
+# Use that interpreter when syncing dependencies
+UV_PYTHON=$(uv python find 3.14) UV_GROUPS="dev,test,runtime" uv sync --python "$UV_PYTHON"
+
+# Install Node 22+ and Bun via their official scripts if they are not available system-wide
+curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && sudo apt-get install -y nodejs
 curl -fsSL https://bun.sh/install | bash
 ```
 

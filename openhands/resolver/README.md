@@ -147,10 +147,10 @@ python -m openhands.resolver.resolve_issue --selected-repo openhands/openhands -
 
 The output will be written to the `output/` directory.
 
-If you've installed the package from source using poetry, you can use:
+If you are working from a local checkout that was synced with `uv`, you can use:
 
 ```bash
-poetry run python openhands/resolver/resolve_issue.py --selected-repo openhands/openhands --issue-number 100
+uv run python openhands/resolver/resolve_issue.py --selected-repo openhands/openhands --issue-number 100
 ```
 
 ## Responding to PR Comments

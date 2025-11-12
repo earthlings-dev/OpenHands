@@ -3,3 +3,8 @@ global-exclude *.pyc
 
 # Exclude Python cache directories
 global-exclude __pycache__
+
+# Include non-Python assets needed at runtime
+recursive-include microagents *
+recursive-include third_party *
+recursive-include openhands/integrations/vscode *.vsix

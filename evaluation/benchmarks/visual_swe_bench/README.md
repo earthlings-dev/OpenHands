@@ -147,13 +147,11 @@ First you need to clone `https://huggingface.co/spaces/OpenHands/evaluation` and
 git clone https://huggingface.co/spaces/OpenHands/evaluation
 ```
 
-**(optional) setup streamlit environment with conda**:
+**(optional) setup streamlit environment with uv**:
 
 ```bash
 cd evaluation
-conda create -n streamlit python=3.10
-conda activate streamlit
-pip install -r requirements.txt
+UV_PROJECT_ENVIRONMENT=.venv uv pip install -r requirements.txt
 ```
 
 **run the visualizer**:
@@ -161,7 +159,7 @@ Then, in a separate Python environment with `streamlit` library, you can run the
 
 ```bash
 # Make sure you are inside the cloned `evaluation` repo
-conda activate streamlit # if you follow the optional conda env setup above
+UV_PROJECT_ENVIRONMENT=.venv
 streamlit app.py --server.port 8501 --server.address 0.0.0.0
 ```
 

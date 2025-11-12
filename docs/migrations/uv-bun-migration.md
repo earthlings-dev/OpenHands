@@ -10,13 +10,71 @@
 3. Replace npm-based tooling with **bun** wherever we own the code (frontend app, UI library, VS Code extension build).
 4. Refresh all pinned dependencies to their latest stable releases after the toolchain changes land.
 
+## Status Snapshot _(2025-11-11)_
+
+**Baseline**
+
+- **Python**: 3.14 everywhere (Makefile, CI, containers, docs).
+- **Package manager**: `uv` is the canonical tool for sync/build/publish. Any legacy Poetry instructions must be replaced with `uv sync`, `uv run`, `uv build`, or `uv publish` equivalents.
+- **JS tooling**: `bun` is the default package manager for frontend, UI, and VS Code extension builds. `npm` is allowed only when interacting with external registries (e.g., `npm publish`).
+
+**Completed migrations**
+
+1. **Metadata & packaging**
+   - `pyproject.toml` and `enterprise/pyproject.toml` use PEP 621 metadata + `[dependency-groups]`; build backend is `setuptools.build_meta` with explicit package-data config.
+   - `build.sh` runs `python build_vscode.py && uv build`; `build_vscode.py` is treated as a standalone pre-build script.
+   - Runtime builder/tests updated to read `[project].version` and to expect `/openhands/.venv` paths.
+2. **Tooling & environments**
+   - `Makefile`, `.openhands/pre-commit.sh`, `.openhands/microagents/repo.md`, enterprise Makefile, and all developer docs reference `uv`/`bun` workflows only.
+   - Devcontainer, app, and runtime Dockerfiles install uv directly and hydrate `/app/.venv` via `uv sync`; no Poetry/micromamba remains in those images.
+   - `uv.lock` regenerated without Poetry packages; repo no longer tracks `poetry.lock`.
+   - PyPI workflow builds/publishes with uv (`uv build`, `uv publish`).
+3. **Runtime behavior**
+   - Runtime templates, launch commands, and tests were updated to use `/openhands/.venv/bin/python` and `UV_PROJECT_ENVIRONMENT` semantics.
+   - Frontend terminal parsers/tests expect uv-style interpreter paths.
+4. **Evaluation scripts**
+   - All `evaluation/benchmarks/**/scripts/*.sh` now call `uv run python …` (staged changes cover aider, algotune, SWE-Bench, etc.).
+   - ScienceAgentBench evaluator Dockerfile switched from `mambaorg/micromamba` to `python:3.10-slim` + uv.
+5. **Fallback policy for remaining Conda tooling**
+   - Certain upstream harnesses (SWE-Bench `prepare_data`, TestGenEval, nocode-bench) still require Conda commands. Until those upstream scripts are ported, we use **micromamba** as the single sanctioned compatibility tool. Any reference to Conda/Miniforge/Miniconda must be prefaced with “use micromamba instead” in docs/scripts.
+
+**Context requirements for future contributors**
+
+If you pick up this migration mid-stream, read this section to know the expectations:
+
+- Whenever you touch a shell script, Dockerfile, or doc that still mentions Poetry/Conda, you must either:
+  1. Convert it fully to uv/bun; or
+  2. If upstream tooling forces Conda semantics, rewrite it to use micromamba and document the reason inline.
+- After editing any file, immediately reflect the change in this doc (add a bullet under “Completed” or explain why it’s still “In progress”). This keeps the audit trail intact for the next session.
+
+**In progress / to finish**
+
+1. **Documentation sweep**
+   - Re-read every contributor-facing doc (README, Development, VS Code, evaluation guides) and ensure each command uses uv/bun unless explicitly justified. For evaluation harnesses that still mention micromamba, add a short note explaining why (upstream dependency) and link back to this migration plan.
+2. **Workflow audit**
+   - Remaining GitHub workflows (`.github/workflows/vscode-extension-build.yml`, npm publish jobs, etc.) must either run via uv/bun or explicitly state why npm is still required (e.g., `npm publish`). Open a checklist item in this doc after each workflow is converted.
+3. **Evaluation harness conversions**
+   - SWE-Bench/TestGenEval/nocode-bench setup scripts currently source `/opt/miniconda3` or `miniforge3`. Replace each with micromamba equivalents (`micromamba create …`, `micromamba run …`) until a full uv port is feasible. Document the remaining blockers inline and in this plan.
+4. **VS Code tooling**
+   - Update `build_vscode.py`, VS Code docs, and `.github/workflows/vscode-extension-build.yml` to use bun for install/build steps. Add instructions to the doc once the pipeline is fully migrated.
+5. **Final verification**
+   - Perform a clean-clone smoke test: `uv sync --locked`, `bun install`, `make build`, `make test`. Record the run plus any platform caveats here.
+
 ## High-Level Sequencing
 
 | Phase | Focus | Key Outputs |
 | --- | --- | --- |
 | 1 | Foundation | Documentation, PEP 621 metadata, uv workspace + dependency groups, Python 3.14 plumbing |
-| 2 | Tooling switch | Makefile/devcontainer/Docker/CI adopt uv & bun; redundant Poetry/npm instructions removed |
+| 2 | Tooling switch | Makefile/devcontainer/Docker/CI adopt uv & bun; documentation matches the tooling state |
 | 3 | Dependency refresh | `uv lock --upgrade` for every group, bun lock regeneration, verification + testing |
+
+> **Documentation coverage** (running list)
+>
+> - Root developer docs (`README.md`, `Development.md`) now call out uv + Python 3.14, Bun, and how to add dependencies.
+> - Runtime + resolver docs (`openhands/resolver/README.md`, `openhands/agenthub/...`) reference uv commands instead of Poetry.
+> - Enterprise + evaluation docs (`enterprise/enterprise_local/README.md`, `tests/e2e/README.md`, `evaluation/benchmarks/*/README.md`) list uv/Bun prerequisites.
+> - Vendored dependencies are explained in-place (`third_party/browser-use/OPENHANDS_NOTES.md`).
+> - Build tooling (`build.sh`, runtime Dockerfile template, runtime builders) now invoke `uv build/sync` exclusively.
 
 Work through the phases in dependency order: establish metadata + runtimes first, then swap the tooling that consumes that metadata, then upgrade libraries.
 

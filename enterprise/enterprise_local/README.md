@@ -37,11 +37,9 @@ the GitHub events webhook, which is not necessary for most development.
 The open source OpenHands repo should be cloned as a sibling directory,
 in `../OpenHands`. This is hard-coded in the pyproject.toml (edit if necessary)
 
-If you're doing this the first time, you may need to run
-
-```
-poetry update openhands-ai
-```
+If you're doing this the first time, run `uv sync --locked --python 3.14` inside
+this repo so the `openhands-ai @ file:../` path dependency is installed from the
+neighboring checkout.
 
 ### 2. Set up env
 
@@ -167,7 +165,7 @@ A Local redis instance is required for clustered communication between server no
 A Local postgres instance is required. I used the official docker image:
 `docker run -p 5432:5432 --name my-postgres -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=openhands -d postgres`
 Run the alembic migrations:
-`poetry run alembic upgrade head `
+`uv run alembic upgrade head `
 
 #### VSCode launch.json
 

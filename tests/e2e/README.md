@@ -6,10 +6,13 @@ This directory contains end-to-end tests for the OpenHands application. These te
 
 ### Prerequisites
 
-- Python 3.12 or later
-- Poetry
-- Node.js
-- Playwright
+- Python 3.14 (match the repo-wide version)
+- [uv](https://docs.astral.sh/uv/) for dependency/environment management
+- Node.js 22.x+ (Playwright downloads depend on modern Node)
+- Playwright browsers (installed via `uv run playwright install --with-deps chromium`)
+
+> Tip: run `UV_GROUPS=e2e uv sync --locked --python 3.14` from the repo root to
+> pull in just the E2E extras before running the tests below.
 
 ### Environment Variables
 

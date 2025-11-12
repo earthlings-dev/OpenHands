@@ -4,14 +4,10 @@ from openhands.core.config import OpenHandsConfig
 from openhands.core.logger import openhands_logger as logger
 from openhands.runtime.plugins import PluginRequirement
 
-DEFAULT_PYTHON_PREFIX = [
-    '/openhands/micromamba/bin/micromamba',
-    'run',
-    '-n',
-    'openhands',
-    'poetry',
-    'run',
-]
+DEFAULT_PYTHON_PREFIX: list[str] = []
+DEFAULT_RUNTIME_PYTHON = os.getenv(
+    'OH_RUNTIME_PYTHON', '/openhands/.venv/bin/python'
+)
 DEFAULT_MAIN_MODULE = 'openhands.runtime.action_execution_server'
 
 RUNTIME_USERNAME = os.getenv('RUNTIME_USERNAME')
@@ -26,7 +22,7 @@ def get_action_execution_server_startup_command(
     override_user_id: int | None = None,
     override_username: str | None = None,
     main_module: str = DEFAULT_MAIN_MODULE,
-    python_executable: str = 'python',
+    python_executable: str = DEFAULT_RUNTIME_PYTHON,
 ) -> list[str]:
     sandbox_config = app_config.sandbox
     logger.debug(f'app_config {vars(app_config)}')

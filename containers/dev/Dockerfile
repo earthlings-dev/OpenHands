@@ -70,9 +70,8 @@ RUN curl -fsSL https://bun.sh/install | bash -s -- --yes \
     && mv /root/.bun/bin/bun /usr/local/bin/bun \
     && rm -rf /root/.bun
 
-# Poetry >= 1.8
-RUN curl -fsSL https://install.python-poetry.org | python3.14 - \
-    && ln -s ~/.local/bin/poetry /usr/local/bin/poetry
+# uv (latest)
+RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh
 
 #
 RUN <<EOF
@@ -87,7 +86,7 @@ git --version
 python --version
 echo node `node --version`
 echo npm `npm --version`
-poetry --version
+uv --version
 netcat -h 2>&1 | head -n 1
 " > /version.sh
 chmod a+x /version.sh

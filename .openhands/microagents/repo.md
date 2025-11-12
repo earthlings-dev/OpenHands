@@ -17,7 +17,7 @@ IMPORTANT: Before making any changes to the codebase, ALWAYS run `make install-p
 
 Before pushing any changes, you MUST ensure that any lint errors or simple test errors have been fixed.
 
-* If you've made changes to the backend, you should run `pre-commit run --config ./dev_config/python/.pre-commit-config.yaml` (this will run on staged files).
+* If you've made changes to the backend, you should run `uv run pre-commit run --config ./dev_config/python/.pre-commit-config.yaml` (this will run on staged files).
 * If you've made changes to the frontend, you should run `cd frontend && npm run lint:fix && npm run build ; cd ..`
 * If you've made changes to the VSCode extension, you should run `cd openhands/integrations/vscode && npm run lint:fix && npm run compile ; cd ../../..`
 
@@ -41,7 +41,7 @@ Backend:
 - Located in the `openhands` directory
 - Testing:
   - All tests are in `tests/unit/test_*.py`
-  - To test new code, run `poetry run pytest tests/unit/test_xxx.py` where `xxx` is the appropriate file for the current functionality
+  - To test new code, run `uv run pytest tests/unit/test_xxx.py` where `xxx` is the appropriate file for the current functionality
   - Write all tests with pytest
 
 Frontend:
@@ -95,27 +95,27 @@ The `enterprise/` directory contains additional functionality that extends the o
 ### Enterprise Development Setup
 
 **Prerequisites:**
-- Python 3.12
-- Poetry (for dependency management)
+- Python 3.14
+- [uv](https://docs.astral.sh/uv/) (for dependency management)
 - Node.js 22.x (for frontend)
 - Docker (optional)
 
 **Setup Steps:**
 1. First, build the main OpenHands project: `make build`
-2. Then install enterprise dependencies: `cd enterprise && poetry install --with dev,test` (This can take a very long time. Be patient.)
-3. Set up enterprise pre-commit hooks: `poetry run pre-commit install --config ./dev_config/python/.pre-commit-config.yaml`
+2. Then install enterprise dependencies: `cd enterprise && UV_GROUPS="dev,test" uv sync --locked --python 3.14` (This can take a very long time. Be patient.)
+3. Set up enterprise pre-commit hooks: `uv run pre-commit install --config ./dev_config/python/.pre-commit-config.yaml`
 
 **Running Enterprise Tests:**
 ```bash
 # Enterprise unit tests (full suite)
-PYTHONPATH=".:$PYTHONPATH" poetry run --project=enterprise pytest --forked -n auto -s -p no:ddtrace -p no:ddtrace.pytest_bdd -p no:ddtrace.pytest_benchmark ./enterprise/tests/unit --cov=enterprise --cov-branch
+cd enterprise && PYTHONPATH=".:$PYTHONPATH" uv run pytest --forked -n auto -s -p no:ddtrace -p no:ddtrace.pytest_bdd -p no:ddtrace.pytest_benchmark ./tests/unit --cov=enterprise --cov-branch
 
 # Test specific modules (faster for development)
 cd enterprise
-PYTHONPATH=".:$PYTHONPATH" poetry run pytest tests/unit/telemetry/ --confcutdir=tests/unit/telemetry
+PYTHONPATH=".:$PYTHONPATH" uv run pytest tests/unit/telemetry/ --confcutdir=tests/unit/telemetry
 
 # Enterprise linting (IMPORTANT: use --show-diff-on-failure to match GitHub CI)
-poetry run pre-commit run --all-files --show-diff-on-failure --config ./dev_config/python/.pre-commit-config.yaml
+uv run pre-commit run --all-files --show-diff-on-failure --config ./dev_config/python/.pre-commit-config.yaml
 ```
 
 **Running Enterprise Server:**
@@ -186,7 +186,7 @@ Each integration follows a consistent pattern with service classes, storage mode
 - Use `--cov-report=term-missing` to identify uncovered lines
 
 **Troubleshooting:**
-- If tests fail, ensure all dependencies are installed: `poetry install --with dev,test`
+- If tests fail, ensure all dependencies are installed: `UV_GROUPS="dev,test" uv sync --locked --python 3.14`
 - For database issues, check migration status and run migrations if needed
 - For frontend issues, ensure the main OpenHands frontend is built: `make build`
 - Check logs in the `logs/` directory for runtime issues
@@ -312,7 +312,7 @@ To add a new LLM model to OpenHands, you need to update multiple files across bo
      - `MODELS_WITHOUT_STOP_WORDS` if the model doesn't support stop words
 
 5. **Validation**:
-   - Run backend linting: `pre-commit run --config ./dev_config/python/.pre-commit-config.yaml`
+   - Run backend linting: `uv run pre-commit run --config ./dev_config/python/.pre-commit-config.yaml`
    - Run frontend linting: `cd frontend && npm run lint:fix`
    - Run frontend build: `cd frontend && npm run build`
 

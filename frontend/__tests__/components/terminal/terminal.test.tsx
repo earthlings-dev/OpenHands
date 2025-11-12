@@ -104,7 +104,7 @@ describe.skip("Terminal", () => {
       {
         type: "output",
         content:
-          "Hello\r\n\r\n[Python Interpreter: /openhands/poetry/openhands-5O4_aCHf-py3.12/bin/python]\nopenhands@659478cb008c:/workspace $ ",
+          "Hello\r\n\r\n[Python Interpreter: /openhands/.venv/bin/python]\nopenhands@659478cb008c:/workspace $ ",
       },
     ]);
 

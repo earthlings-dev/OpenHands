@@ -6,9 +6,9 @@ This folder contains the evaluation harness for the TestGenEval benchmark, which
 
 1. Follow the instructions [here](../../README.md#setup) to set up your local development environment and configure your LLM.
 
-2. Install the TestGenEval dependencies:
+2. Install the TestGenEval dependencies (they live in the `testgeneval` uv group):
 ```bash
-poetry install --with testgeneval
+UV_GROUPS=testgeneval uv sync --locked --python 3.14
 ```
 
 ## Run Inference

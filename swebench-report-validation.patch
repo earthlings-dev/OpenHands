@@ -1,0 +1,51 @@
+From: OpenHands Project
+Subject: [PATCH 2/2] Add validation for report file processing
+
+Enhance error handling in make_run_report to gracefully handle:
+- Empty report files
+- Malformed JSON
+- Missing required keys
+
+This prevents crashes and properly categorizes problematic instances
+in the error_ids set instead of causing unhandled exceptions.
+
+---
+ swebench/harness/reporting.py | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/swebench/harness/reporting.py b/swebench/harness/reporting.py
+index 4068e8cdd..591c2c52c 100644
+--- a/swebench/harness/reporting.py
++++ b/swebench/harness/reporting.py
+@@ -63,14 +63,22 @@ def make_run_report(
+             / LOG_REPORT
+         )
+         if report_file.exists():
+-            # If report file exists, then the instance has been run
+             completed_ids.add(instance_id)
+-            report = json.loads(report_file.read_text())
+-            if report[instance_id]["resolved"]:
+-                # Record if the instance was resolved
+-                resolved_ids.add(instance_id)
+-            else:
+-                unresolved_ids.add(instance_id)
++            try:
++                content = report_file.read_text().strip()
++                if not content:  # Empty file
++                    error_ids.add(instance_id)
++                    continue
++
++                report = json.loads(content)
++                if report[instance_id]["resolved"]:
++                    # Record if the instance was resolved
++                    resolved_ids.add(instance_id)
++                else:
++                    unresolved_ids.add(instance_id)
++            except (json.JSONDecodeError, KeyError):
++                # If the report file is not valid JSON or missing keys, treat as error
++                error_ids.add(instance_id)
+         else:
+             # Otherwise, the instance was not run successfully
+             error_ids.add(instance_id)
+--
+2.45.0

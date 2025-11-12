@@ -20,8 +20,8 @@ from openhands.events.observation import (
 )
 
 # ============================================================================================================================
-# Browsing tests, without evaluation (poetry install --without evaluation)
-# For eval environments, tests need to run with poetry install
+# Browsing tests, without evaluation (uv sync --group runtime)
+# For eval environments, sync the evaluation extras (`UV_GROUPS=evaluation uv sync`)
 # ============================================================================================================================
 
 

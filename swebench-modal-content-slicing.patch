@@ -1,0 +1,79 @@
+From: OpenHands Project
+Subject: [PATCH 1/2] Fix Modal content slicing in log parsing
+
+Skip START_TEST_OUTPUT/END_TEST_OUTPUT delimiter splitting when running
+on Modal platform, as Modal handles output formatting differently.
+
+---
+ swebench/harness/grading.py                        | 8 ++++++--
+ swebench/harness/modal_eval/run_evaluation_modal.py | 1 +
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/swebench/harness/grading.py b/swebench/harness/grading.py
+index 9bf5b4fab..9e679f92e 100644
+--- a/swebench/harness/grading.py
++++ b/swebench/harness/grading.py
+@@ -33,12 +33,13 @@ def test_failed(case: str, sm: dict[str, str]) -> bool:
+
+
+ # MARK: Evaluation report functions
+-def get_logs_eval(test_spec: TestSpec, log_fp: str) -> tuple[dict[str, str], bool]:
++def get_logs_eval(test_spec: TestSpec, log_fp: str, on_modal: bool = False) -> tuple[dict[str, str], bool]:
+     """
+     Retrieve evaluation results for a task instance from its corresponding log file
+
+     Args:
+         log_fp (str): path to log file
++        on_modal (bool): whether the run is performed remotely on Modal
+     Returns:
+         bool: whether the patch applied successfully
+         dict: status map
+@@ -73,7 +74,8 @@ def get_logs_eval(test_spec: TestSpec, log_fp: str) -> tuple[dict[str, str], boo
+             return {}, False
+
+         # Get status map of evaluation results
+-        content = content.split(START_TEST_OUTPUT)[1].split(END_TEST_OUTPUT)[0]
++        if not on_modal:
++            content = content.split(START_TEST_OUTPUT)[1].split(END_TEST_OUTPUT)[0]
+         return log_parser(content, test_spec), True
+
+
+@@ -223,6 +225,7 @@ def get_eval_report(
+     prediction: dict[str, str],
+     test_log_path: str,
+     include_tests_status: bool,
++    on_modal: bool = False,
+ ) -> dict[str, Any]:
+     """
+     Generate a report of model evaluation results from a prediction, task instance,
+@@ -235,6 +238,7 @@ def get_eval_report(
+         include_tests_status (bool): whether to include the status of each test in the returned report
+     Returns:
+         report (dict): report of metrics
++        on_modal (bool): whether the run is performed remotely on Modal
+     """
+     report_map = {}
+
+@@ -253,7 +257,7 @@ def get_eval_report(
+     report_map[instance_id]["patch_exists"] = True
+
+     # Get evaluation logs
+-    eval_status_map, found = get_logs_eval(test_spec, test_log_path)
++    eval_status_map, found = get_logs_eval(test_spec, test_log_path, on_modal)
+
+     if not found:
+         return report_map
+diff --git a/swebench/harness/modal_eval/run_evaluation_modal.py b/swebench/harness/modal_eval/run_evaluation_modal.py
+index b0276b3f1..d448ada1d 100644
+--- a/swebench/harness/modal_eval/run_evaluation_modal.py
++++ b/swebench/harness/modal_eval/run_evaluation_modal.py
+@@ -340,6 +340,7 @@ def run_instance_modal(
+             prediction=pred,
+             test_log_path=test_output_path,
+             include_tests_status=True,
++            on_modal=True,
+         )
+         logger.info(
+             f"report: {report}\n"
+--
+2.45.0

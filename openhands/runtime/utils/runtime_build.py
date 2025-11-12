@@ -287,8 +287,8 @@ def prep_build_folder(
         Path(project_root, 'microagents'), Path(build_folder, 'code', 'microagents')
     )
 
-    # Copy pyproject.toml and poetry.lock files
-    for file in ['pyproject.toml', 'poetry.lock']:
+    # Copy pyproject.toml and uv.lock files
+    for file in ['pyproject.toml', 'uv.lock']:
         src = Path(openhands_source_dir, file)
         if not src.exists():
             src = Path(project_root, file)
@@ -326,7 +326,7 @@ def get_hash_for_lock_files(base_image: str, enable_browser: bool = True) -> str
     # Only include enable_browser in hash when it's False for backward compatibility
     if not enable_browser:
         md5.update(str(enable_browser).encode())
-    for file in ['pyproject.toml', 'poetry.lock']:
+    for file in ['pyproject.toml', 'uv.lock']:
         src = Path(openhands_source_dir, file)
         if not src.exists():
             src = Path(openhands_source_dir.parent, file)

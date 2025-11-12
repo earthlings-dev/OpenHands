@@ -12,11 +12,9 @@ This project is used to evaluate the performance of the model on VersiCode. It i
 1. **Prepare the environment**
 
    ```shell
-   #create conda environment
-   conda create -n VersiCode python==3.12
-
-   #install requirements
-   pip install -r requirements.txt
+   # create an isolated environment with uv
+   uv python install 3.14
+   UV_PROJECT_ENVIRONMENT=.venv uv pip install -r requirements.txt
    ```
 
 2. **Experiment Data**
